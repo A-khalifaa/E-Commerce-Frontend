@@ -1,0 +1,65 @@
+<section class="testimonials container">
+  <h2>{{ 'testimonials.title' | translate }}</h2>
+  <p class="lead text-muted mb-4">{{ 'testimonials.subtitle' | translate }}</p>
+
+  <div class="testimonial-form card border-0 shadow-sm mb-5 mx-auto" style="max-width: 560px">
+    <div class="card-body p-4">
+      <h3 class="h5 mb-3">{{ 'testimonialForm.title' | translate }}</h3>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label class="form-label">{{ 'testimonialForm.name' | translate }}</label>
+          <input type="text" class="form-control" formControlName="name" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">{{ 'testimonialForm.rating' | translate }}</label>
+          <select class="form-select" formControlName="rating">
+            <option [value]="5">5</option>
+            <option [value]="4">4</option>
+            <option [value]="3">3</option>
+            <option [value]="2">2</option>
+            <option [value]="1">1</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">{{ 'testimonialForm.comment' | translate }}</label>
+          <textarea class="form-control" rows="4" formControlName="comment"></textarea>
+        </div>
+        @if (submitError) {
+          <div class="alert alert-danger py-2 small">{{ submitError }}</div>
+        }
+        @if (submitMessage) {
+          <div class="alert alert-success py-2 small">{{ submitMessage }}</div>
+        }
+        <button type="submit" class="btn btn-primary" [disabled]="isSubmitting">
+          {{ isSubmitting ? ('testimonialForm.sending' | translate) : ('testimonialForm.submit' | translate) }}
+        </button>
+      </form>
+    </div>
+  </div>
+
+  @if (isLoading) {
+    <p class="text-muted">{{ 'testimonialForm.loadingList' | translate }}</p>
+  } @else if (loadError) {
+    <div class="alert alert-warning">{{ loadError }}</div>
+  }
+
+  <h3 class="h5 mb-3">{{ 'testimonials.approvedTitle' | translate }}</h3>
+
+  <div class="testimonial-wrapper">
+    @for (t of approved; track $index) {
+      <div class="card">
+        <p>"{{ t.comment }}"</p>
+        <div class="user">
+          <div>
+            <h4>{{ t.name }}</h4>
+            <span>{{ t.rating ? stars(t.rating) : '⭐⭐⭐⭐⭐' }}</span>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      @if (!isLoading && !loadError) {
+        <p class="text-muted col-12">{{ 'testimonials.noneApproved' | translate }}</p>
+      }
+    }
+  </div>
+</section>

@@ -1,0 +1,66 @@
+<div class="container mt-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h2 class="mb-0">{{ 'adminOrders.title' | translate }}</h2>
+    <div class="d-flex gap-2">
+      <select class="form-select" [(ngModel)]="selectedStatusFilter" (change)="loadOrders()">
+        <option value="">{{ 'adminOrders.allStatuses' | translate }}</option>
+        @for (status of statusOptions; track status) {
+          <option [value]="status">{{ ('order.status.' + status) | translate }}</option>
+        }
+      </select>
+      <button class="btn btn-outline-secondary" (click)="loadOrders()">{{ 'adminOrders.refresh' | translate }}</button>
+    </div>
+  </div>
+
+  @if (errorMessage) {
+    <div class="alert alert-danger py-2">{{ errorMessage }}</div>
+  }
+  @if (successMessage) {
+    <div class="alert alert-success py-2">{{ successMessage }}</div>
+  }
+
+  @if (isLoading) {
+    <p class="text-muted">{{ 'adminOrders.loading' | translate }}</p>
+  } @else if (!errorMessage && orders.length === 0) {
+    <p class="text-muted">{{ 'adminOrders.none' | translate }}</p>
+  } @else if (orders.length > 0) {
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover align-middle">
+        <thead>
+          <tr>
+            <th>{{ 'adminOrders.orderId' | translate }}</th>
+            <th>{{ 'adminOrders.user' | translate }}</th>
+            <th>{{ 'adminOrders.email' | translate }}</th>
+            <th>{{ 'adminOrders.total' | translate }}</th>
+            <th>{{ 'adminOrders.created' | translate }}</th>
+            <th>{{ 'adminOrders.payment' | translate }}</th>
+            <th>{{ 'adminOrders.status' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of orders; track order._id) {
+            <tr>
+              <td class="small">{{ order._id }}</td>
+              <td>{{ getUserName(order) }}</td>
+              <td>{{ getUserEmail(order) }}</td>
+              <td>{{ order.total }} EGP</td>
+              <td>{{ order.createdAt | localDate: 'medium' }}</td>
+              <td class="small">{{ paymentLabel(order) }}</td>
+              <td>
+                <select
+                  class="form-select form-select-sm"
+                  [ngModel]="order.status"
+                  (ngModelChange)="onStatusChange(order._id, $event)"
+                >
+                  @for (status of statusOptions; track status) {
+                    <option [value]="status">{{ ('order.status.' + status) | translate }}</option>
+                  }
+                </select>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

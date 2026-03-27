@@ -1,0 +1,27 @@
+<section class="contact container">
+  <h2>{{ 'contact.title' | translate }}</h2>
+  <p class="subtitle">{{ 'contact.subtitle' | translate }}</p>
+
+  <div class="contact-wrapper">
+    <form class="contact-form">
+      <input type="text" [placeholder]="'contact.yourName' | translate" />
+      <input type="email" [placeholder]="'contact.yourEmail' | translate" />
+      <textarea rows="5" [placeholder]="'contact.yourMessage' | translate"></textarea>
+
+      <button type="submit">{{ 'contact.send' | translate }}</button>
+    </form>
+
+    <div class="contact-info">
+      <h3>{{ 'contact.getInTouch' | translate }}</h3>
+      <p>{{ 'contact.address' | translate }}</p>
+      <p>{{ 'contact.phone' | translate }}</p>
+      <p>{{ 'contact.emailLine' | translate }}</p>
+
+      <div class="socials">
+        <span>🌐</span>
+        <span>📸</span>
+        <span>🐦</span>
+      </div>
+    </div>
+  </div>
+</section>

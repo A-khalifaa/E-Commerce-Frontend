@@ -1,0 +1,49 @@
+<div class="container mt-5">
+  <div class="card shadow-lg p-4">
+    <h2 class="mb-4 text-center">{{ 'dashboard.editProductTitle' | translate }}</h2>
+
+    @if (isLoading) {
+      <p class="text-muted mb-0">{{ 'dashboard.loadingProduct' | translate }}</p>
+    } @else {
+      <form [formGroup]="editProductForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label class="form-label">{{ 'dashboard.title' | translate }}</label>
+          <input type="text" class="form-control" formControlName="title" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">{{ 'dashboard.price' | translate }}</label>
+          <input type="number" class="form-control" formControlName="price" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">{{ 'dashboard.description' | translate }}</label>
+          <textarea class="form-control" formControlName="description"></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">{{ 'dashboard.stock' | translate }}</label>
+          <input type="number" class="form-control" formControlName="stock" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">{{ 'dashboard.slug' | translate }}</label>
+          <input type="text" class="form-control" formControlName="slug" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">{{ 'dashboard.imageOptional' | translate }}</label>
+          <input type="file" class="form-control" (change)="onFileSelected($event)" />
+        </div>
+
+        @if (errorMessage) {
+          <div class="alert alert-danger py-2">{{ errorMessage }}</div>
+        }
+
+        <button class="btn btn-primary w-100 mt-2" [disabled]="isSaving">
+          {{ isSaving ? ('dashboard.saving' | translate) : ('dashboard.updateProduct' | translate) }}
+        </button>
+      </form>
+    }
+  </div>
+</div>

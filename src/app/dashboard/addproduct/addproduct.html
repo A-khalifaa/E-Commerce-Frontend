@@ -1,0 +1,40 @@
+<div class="container mt-5">
+  <div class="card shadow-lg p-4">
+    <h2 class="mb-4 text-center">{{ 'dashboard.addProductTitle' | translate }}</h2>
+
+    <form [formGroup]="addProductForm" (ngSubmit)="onSubmit()">
+      <!-- Title -->
+      <div class="mb-3">
+        <label class="form-label">{{ 'dashboard.title' | translate }}</label>
+        <input type="text" class="form-control" formControlName="title" />
+      </div>
+
+      <!-- Price -->
+      <div class="mb-3">
+        <label class="form-label">{{ 'dashboard.price' | translate }}</label>
+        <input type="number" class="form-control" formControlName="price" />
+      </div>
+
+      <!-- Description -->
+      <div class="mb-3">
+        <label class="form-label">{{ 'dashboard.description' | translate }}</label>
+        <textarea class="form-control" formControlName="description"></textarea>
+      </div>
+
+      <!-- Image -->
+      <div class="mb-3">
+        <label class="form-label">{{ 'dashboard.image' | translate }}</label>
+        <input type="file" class="form-control" (change)="onFileSelected($event)" />
+      </div>
+
+      <!-- Stock -->
+      <div class="mb-3">
+        <label class="form-label">{{ 'dashboard.stock' | translate }}</label>
+        <input type="number" class="form-control" formControlName="stock" />
+      </div>
+
+      <!-- Button -->
+      <button class="btn btn-primary w-100 mt-3">{{ 'dashboard.addProductBtn' | translate }}</button>
+    </form>
+  </div>
+</div>

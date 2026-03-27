@@ -1,0 +1,8 @@
+<section class="shop">
+  <!-- PRODUCTS -->
+  <div class="products">
+    <div class="products-grid">
+      <app-product *ngFor="let product of products | async" [myProduct]="product"> </app-product>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+<div class="cart-container">
+  <h2>{{ 'cart.title' | translate }}</h2>
+
+  <div *ngIf="cart.lines().length === 0" class="empty">{{ 'cart.empty' | translate }}</div>
+
+  <div *ngFor="let item of cart.lines(); let i = index" class="cart-card">
+    <img [src]="staticURL + item.product.imgURL" width="100" />
+    <div class="info">
+      <h3>{{ item.product.name }}</h3>
+      <p class="price">{{ item.product.price }} EGP</p>
+    </div>
+
+    <div class="quantity">
+      <button type="button" (click)="decrease(i)">-</button>
+      <span>{{ item.quantity }}</span>
+      <button type="button" (click)="increase(i)">+</button>
+    </div>
+
+    <button type="button" class="btn btn-danger btn-sm" (click)="removeItem(i)">{{ 'cart.remove' | translate }}</button>
+  </div>
+
+  <div class="total" *ngIf="cart.lines().length > 0">
+    <h3>{{ 'cart.total' | translate: { amount: cart.getTotal() } }}</h3>
+    <button type="button" class="btn btn-outline-secondary" (click)="clearCart()">{{ 'cart.clear' | translate }}</button>
+  </div>
+
+  <div class="mt-4" *ngIf="cart.lines().length > 0">
+    <div class="payment-box mb-3">
+      <h3 class="h6 mb-2">{{ 'cart.payment' | translate }}</h3>
+      <p class="mb-0 text-muted small">{{ 'cart.codNote' | translate }}</p>
+    </div>
+
+    <h3>{{ 'cart.shipping' | translate }}</h3>
+    <form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
+      <div class="mb-2">
+        <input class="form-control" [placeholder]="'cart.fullName' | translate" formControlName="fullName" />
+      </div>
+      <div class="mb-2">
+        <input class="form-control" [placeholder]="'cart.phone' | translate" formControlName="phone" />
+      </div>
+      <div class="mb-2">
+        <input class="form-control" [placeholder]="'cart.city' | translate" formControlName="city" />
+      </div>
+      <div class="mb-2">
+        <input class="form-control" [placeholder]="'cart.addressLine' | translate" formControlName="addressLine" />
+      </div>
+
+      <div *ngIf="orderError" class="alert alert-danger py-2">{{ orderError }}</div>
+      <div *ngIf="orderSuccess" class="alert alert-success py-2">{{ orderSuccess }}</div>
+
+      <button type="submit" class="btn btn-success" [disabled]="isSubmitting">
+        {{ isSubmitting ? ('cart.placing' | translate) : ('cart.placeOrder' | translate) }}
+      </button>
+    </form>
+  </div>
+</div>

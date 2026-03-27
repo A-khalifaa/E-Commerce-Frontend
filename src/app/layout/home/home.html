@@ -1,0 +1,25 @@
+<section class="hero">
+  <div class="hero-content">
+    <h1>{{ 'home.heroTitle' | translate }}</h1>
+    <p>{{ 'home.heroSubtitle' | translate }}</p>
+    <div class="buttons">
+      <a routerLink="/products" class="btn btn-primary">{{ 'home.shopNow' | translate }}</a>
+      <a routerLink="/auth/register" class="btn btn-outline-secondary">{{ 'home.createAccount' | translate }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="trending">
+  <div class="trending-header">
+    <h2>{{ 'home.trending' | translate }}</h2>
+    <a routerLink="/products">{{ 'home.viewAll' | translate }}</a>
+  </div>
+
+  <div class="products-grid">
+    <app-product *ngFor="let product of products" [myProduct]="product"></app-product>
+  </div>
+
+  <div class="center">
+    <a routerLink="/products" class="btn btn-outline-primary">{{ 'home.exploreAll' | translate }}</a>
+  </div>
+</section>

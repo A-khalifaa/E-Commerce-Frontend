@@ -1,0 +1,57 @@
+/* You can add global styles to this file, and also import other style files */
+
+[dir='rtl'] .header-inner,
+[dir='rtl'] .header-inner .header-actions,
+[dir='rtl'] .nav-links,
+[dir='rtl'] .nav-icons,
+[dir='rtl'] .footer-container,
+[dir='rtl'] .contact-wrapper,
+[dir='rtl'] .testimonial-wrapper {
+  direction: rtl;
+}
+
+[dir='rtl'] .search-wrap {
+  flex-direction: row-reverse;
+}
+
+[dir='rtl'] .search-btn {
+  border-left: 0;
+  border-right: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+[dir='rtl'] .cart-link .cart-badge {
+  right: auto;
+  left: -4px;
+}
+
+[dir='rtl'] .text-end {
+  text-align: left !important;
+}
+
+[dir='rtl'] .text-start {
+  text-align: right !important;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-inline-end: 0.5rem;
+}
+
+.lang-switch button {
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.lang-switch button.active {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+

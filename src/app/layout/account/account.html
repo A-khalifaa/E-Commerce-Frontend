@@ -1,0 +1,195 @@
+<div class="account-page py-4 py-md-5">
+  <div class="container">
+    <div class="account-hero mb-4">
+      <h1 class="account-title">{{ 'account.title' | translate }}</h1>
+      <p class="text-muted mb-0">{{ 'account.subtitle' | translate }}</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="card account-card border-0 shadow-sm h-100">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-2 mb-4">
+              <span class="account-icon-wrap" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </span>
+              <h2 class="h5 mb-0">{{ 'account.profile' | translate }}</h2>
+            </div>
+
+            @if (isLoading) {
+              <p class="text-muted mb-0">{{ 'account.loadingProfile' | translate }}</p>
+            } @else {
+              <form [formGroup]="accountForm" (ngSubmit)="onSubmit()">
+                <div class="mb-3">
+                  <label class="form-label" for="name">{{ 'account.name' | translate }}</label>
+                  <input id="name" type="text" class="form-control form-control-lg" formControlName="name" />
+                  @if (accountForm.get('name')?.touched && accountForm.get('name')?.invalid) {
+                    <small class="text-danger">{{ 'account.nameInvalid' | translate }}</small>
+                  }
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" for="email">{{ 'account.email' | translate }}</label>
+                  <input id="email" type="email" class="form-control form-control-lg" formControlName="email" />
+                  @if (accountForm.get('email')?.touched && accountForm.get('email')?.invalid) {
+                    <small class="text-danger">{{ 'account.emailInvalid' | translate }}</small>
+                  }
+                </div>
+
+                @if (errorMessage) {
+                  <div class="alert alert-danger py-2 small">{{ errorMessage }}</div>
+                }
+                @if (successMessage) {
+                  <div class="alert alert-success py-2 small">{{ successMessage }}</div>
+                }
+
+                <button type="submit" class="btn btn-primary w-100" [disabled]="isSaving">
+                  {{ isSaving ? ('account.saving' | translate) : ('account.saveChanges' | translate) }}
+                </button>
+              </form>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="card account-card border-0 shadow-sm mb-4">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-2 mb-4">
+              <span class="account-icon-wrap" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </span>
+              <h2 class="h5 mb-0">{{ 'account.password' | translate }}</h2>
+            </div>
+
+            <form [formGroup]="passwordForm" (ngSubmit)="onPasswordSubmit()">
+              <div class="mb-3">
+                <label class="form-label" for="currentPassword">{{ 'account.currentPassword' | translate }}</label>
+                <input
+                  id="currentPassword"
+                  type="password"
+                  class="form-control form-control-lg"
+                  formControlName="currentPassword"
+                  autocomplete="current-password"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="newPassword">{{ 'account.newPassword' | translate }}</label>
+                <input
+                  id="newPassword"
+                  type="password"
+                  class="form-control form-control-lg"
+                  formControlName="newPassword"
+                  autocomplete="new-password"
+                />
+                @if (passwordForm.get('newPassword')?.touched && passwordForm.get('newPassword')?.invalid) {
+                  <small class="text-danger">{{ 'account.passwordMin' | translate }}</small>
+                }
+              </div>
+
+              @if (passwordErrorMessage) {
+                <div class="alert alert-danger py-2 small">{{ passwordErrorMessage }}</div>
+              }
+              @if (passwordSuccessMessage) {
+                <div class="alert alert-success py-2 small">{{ passwordSuccessMessage }}</div>
+              }
+
+              <button type="submit" class="btn btn-outline-primary" [disabled]="isChangingPassword">
+                {{ isChangingPassword ? ('account.updating' | translate) : ('account.updatePassword' | translate) }}
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div id="my-orders" class="card account-card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+              <div class="d-flex align-items-center gap-2">
+                <span class="account-icon-wrap" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                </span>
+                <h2 class="h5 mb-0">{{ 'account.myOrdersTitle' | translate }}</h2>
+              </div>
+            </div>
+
+            @if (showOrdersSection) {
+              @if (orderActionMessage) {
+                <div class="alert alert-info py-2 small mb-3">{{ orderActionMessage }}</div>
+              }
+
+              @if (ordersError) {
+                <div class="alert alert-danger py-2">{{ ordersError }}</div>
+              }
+
+              @if (!ordersError && orders.length === 0) {
+                <p class="text-muted mb-0">{{ 'account.noOrdersYet' | translate }}</p>
+              }
+
+              @if (orders.length > 0) {
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0 orders-table">
+                    <thead class="table-light">
+                      <tr>
+                        <th scope="col">{{ 'account.orderCol' | translate }}</th>
+                        <th scope="col">{{ 'account.dateCol' | translate }}</th>
+                        <th scope="col">{{ 'account.paymentCol' | translate }}</th>
+                        <th scope="col">{{ 'account.statusCol' | translate }}</th>
+                        <th scope="col" class="text-end">{{ 'account.totalCol' | translate }}</th>
+                        <th scope="col" class="text-end">{{ 'account.actionsCol' | translate }}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (order of orders; track order._id) {
+                        <tr>
+                          <td class="font-monospace small text-break">{{ order._id }}</td>
+                          <td>{{ order.createdAt | localDate: 'mediumDate' }}</td>
+                          <td class="small">{{ 'account.cod' | translate }}</td>
+                          <td>
+                            <span class="badge rounded-pill status-badge status-{{ order.status }}">{{
+                              ('order.status.' + order.status) | translate
+                            }}</span>
+                          </td>
+                          <td class="text-end fw-semibold">{{ order.total }} EGP</td>
+                          <td class="text-end">
+                            @if (canCancelOrder(order.status)) {
+                              <button
+                                type="button"
+                                class="btn btn-sm btn-outline-danger"
+                                [disabled]="cancellingId === order._id"
+                                (click)="cancelOrder(order)"
+                              >
+                                {{ cancellingId === order._id ? ('account.cancelling' | translate) : ('account.cancel' | translate) }}
+                              </button>
+                            } @else {
+                              <span class="text-muted small">{{ 'common.dash' | translate }}</span>
+                            }
+                          </td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              }
+            } @else {
+              <p class="text-muted small mb-0">
+                {{ 'account.adminOrdersHint' | translate }}
+                <a routerLink="/dashboard/orders">{{ 'account.adminOrdersLink' | translate }}</a>.
+              </p>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

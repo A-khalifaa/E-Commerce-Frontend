@@ -1,0 +1,101 @@
+.cart-container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+.cart-container h2 {
+  margin-bottom: 20px;
+}
+
+/* الكارت */
+.cart-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* الصورة */
+.cart-card img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* المعلومات */
+.info {
+  flex: 1;
+  margin-left: 15px;
+}
+
+.price {
+  color: #555;
+}
+
+/* الكمية */
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: #eee;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.quantity span {
+  min-width: 20px;
+  text-align: center;
+}
+
+/* زرار remove */
+.remove {
+  background: red;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* التوتال */
+.total {
+  margin-top: 20px;
+  text-align: right;
+}
+
+.clear {
+  margin-top: 10px;
+  background: black;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* empty */
+.empty {
+  text-align: center;
+  padding: 40px;
+  color: gray;
+}
+
+.payment-box {
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+}

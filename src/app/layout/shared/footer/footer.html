@@ -1,0 +1,43 @@
+<footer class="footer">
+  <div class="footer-container">
+    <!-- LOGO + DESC -->
+    <div class="footer-col">
+      <h2 class="logo">ModernShop</h2>
+      <p>{{ 'footer.tagline' | translate }}</p>
+    </div>
+
+    <!-- LINKS -->
+    <div class="footer-col">
+      <h4>{{ 'footer.quickLinks' | translate }}</h4>
+      <a routerLink="/home">{{ 'nav.home' | translate }}</a>
+      <a routerLink="/products">{{ 'nav.shop' | translate }}</a>
+      <a routerLink="/about">{{ 'nav.about' | translate }}</a>
+      <a routerLink="/contact">{{ 'nav.contact' | translate }}</a>
+      <a routerLink="/faq">{{ 'nav.faq' | translate }}</a>
+    </div>
+
+    <!-- SUPPORT -->
+    <div class="footer-col">
+      <h4>{{ 'footer.support' | translate }}</h4>
+      <a routerLink="/contact">{{ 'footer.helpCenter' | translate }}</a>
+      <a routerLink="/about">{{ 'footer.terms' | translate }}</a>
+      <a routerLink="/about">{{ 'footer.privacy' | translate }}</a>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="footer-col">
+      <h4>{{ 'footer.stayUpdated' | translate }}</h4>
+      <p>{{ 'footer.newsletter' | translate }}</p>
+
+      <div class="newsletter">
+        <input type="email" [placeholder]="'footer.emailPlaceholder' | translate" />
+        <button type="button">→</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+    <p>{{ 'footer.copyright' | translate: { year: currentYear } }}</p>
+  </div>
+</footer>

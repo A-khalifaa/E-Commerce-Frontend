@@ -1,0 +1,36 @@
+<header class="header">
+  <div class="header-inner">
+    <a routerLink="/dashboard/overview" class="brand" [attr.aria-label]="'header.adminBrandHome' | translate">
+      <span class="brand-mark">A</span>
+      <span class="brand-stack">
+        <span class="brand-text">ModernShop</span>
+        <span class="brand-sub">{{ 'header.adminTitle' | translate }}</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" [attr.aria-label]="'header.adminNav' | translate">
+      <a
+        routerLink="/dashboard/overview"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        >{{ 'nav.overview' | translate }}</a
+      >
+      <a routerLink="/dashboard/products/new" routerLinkActive="active">{{ 'nav.addProduct' | translate }}</a>
+      <a routerLink="/dashboard/users" routerLinkActive="active">{{ 'nav.users' | translate }}</a>
+      <a routerLink="/dashboard/orders" routerLinkActive="active">{{ 'nav.orders' | translate }}</a>
+      <a routerLink="/dashboard/reports" routerLinkActive="active">{{ 'nav.reports' | translate }}</a>
+      <a routerLink="/dashboard/testimonials" routerLinkActive="active">{{ 'nav.testimonialMod' | translate }}</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" [attr.aria-label]="'lang.switcher' | translate">
+        <button type="button" [class.active]="i18n.getCurrent() === 'en'" (click)="i18n.use('en')">EN</button>
+        <button type="button" [class.active]="i18n.getCurrent() === 'ar'" (click)="i18n.use('ar')">عربي</button>
+      </div>
+      <div class="nav-icons">
+        <a routerLink="/home" class="btn btn-sm btn-outline-secondary btn-pill">{{ 'nav.storefront' | translate }}</a>
+        <button type="button" class="btn btn-sm btn-primary btn-pill" (click)="logout()">{{ 'header.logout' | translate }}</button>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,134 @@
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f7f9fc;
+  padding: 40px;
+  border-radius: 12px;
+  margin: 20px;
+}
+
+.hero-content {
+  width: 50%;
+}
+
+.hero-content h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.hero-content span {
+  color: #3f51b5;
+}
+
+.hero-content p {
+  color: #777;
+  margin-bottom: 20px;
+}
+
+.buttons button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.primary {
+  background: #3f51b5;
+  color: #fff;
+  border: none;
+}
+
+.outline {
+  border: 1px solid #ccc;
+  background: #fff;
+}
+
+.hero-img img {
+  width: 250px;
+  border-radius: 10px;
+}
+/* CATEGORIES */
+.categories {
+  padding: 40px;
+}
+
+.categories-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.categories-header h2 {
+  font-size: 22px;
+}
+
+.categories-header a {
+  color: #4f46e5;
+  cursor: pointer;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.category-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  transition: 0.3s;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+}
+
+.icon {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+/* TRENDING */
+.trending {
+  padding: 40px;
+}
+
+.trending-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.trending-header h2 {
+  font-size: 22px;
+}
+
+.trending-header a {
+  color: #4f46e5;
+  cursor: pointer;
+}
+
+/* نفس grid بتاع المنتجات */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.center {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.explore-btn {
+  padding: 10px 20px;
+  border: 1px solid #4f46e5;
+  background: transparent;
+  color: #4f46e5;
+  border-radius: 8px;
+  cursor: pointer;
+}

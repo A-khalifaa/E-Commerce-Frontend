@@ -1,0 +1,170 @@
+<div class="reports-page py-4">
+  <div class="container">
+    <div class="reports-hero mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+        <div>
+          <h1 class="h3 mb-1 text-white">{{ 'reports.title' | translate }}</h1>
+          <p class="mb-0 text-white-50 small">{{ 'reports.subtitle' | translate }}</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+          <label class="visually-hidden" for="rep-start">{{ 'reports.from' | translate }}</label>
+          <input
+            id="rep-start"
+            type="date"
+            class="form-control form-control-sm report-date"
+            [(ngModel)]="startDate"
+          />
+          <span class="text-white-50 small d-none d-sm-inline">{{ 'reports.to' | translate }}</span>
+          <label class="visually-hidden" for="rep-end">{{ 'reports.toLabel' | translate }}</label>
+          <input id="rep-end" type="date" class="form-control form-control-sm report-date" [(ngModel)]="endDate" />
+          <button type="button" class="btn btn-light btn-sm" (click)="loadReport()">{{ 'reports.apply' | translate }}</button>
+          <button type="button" class="btn btn-outline-light btn-sm" (click)="clearDates()">{{ 'reports.allTime' | translate }}</button>
+        </div>
+      </div>
+    </div>
+
+    @if (errorMessage) {
+      <div class="alert alert-danger">{{ errorMessage }}</div>
+    }
+
+    @if (isLoading) {
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status" [attr.aria-label]="'reports.loading' | translate"></div>
+        <p class="text-muted mt-2 mb-0">{{ 'reports.loading' | translate }}</p>
+      </div>
+    } @else {
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="stat-tile stat-tile-primary">
+            <span class="stat-label">{{ 'reports.totalSales' | translate }}</span>
+            <span class="stat-value">{{ overall.totalSalesAmount | number: '1.0-2' }} <small>EGP</small></span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-tile stat-tile-secondary">
+            <span class="stat-label">{{ 'reports.unitsSold' | translate }}</span>
+            <span class="stat-value">{{ overall.totalQuantity | number }}</span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-tile stat-tile-accent">
+            <span class="stat-label">{{ 'reports.orders' | translate }}</span>
+            <span class="stat-value">{{ overall.totalOfPurchases | number }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm h-100 report-card">
+            <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+              <h2 class="h5 mb-0">{{ 'reports.topProducts' | translate }}</h2>
+              <p class="small text-muted mb-0">{{ 'reports.byRevenue' | translate }}</p>
+            </div>
+            <div class="card-body px-4 pb-4">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>{{ 'reports.product' | translate }}</th>
+                      <th class="text-end">{{ 'reports.revenue' | translate }}</th>
+                      <th class="text-end">{{ 'reports.qty' | translate }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (item of topProducts; track item._id) {
+                      <tr>
+                        <td>{{ item.name }}</td>
+                        <td class="text-end">{{ item.revenue | number: '1.0-2' }} EGP</td>
+                        <td class="text-end">{{ item.totalQuantity }}</td>
+                      </tr>
+                    }
+                    @if (topProducts.length === 0) {
+                      <tr>
+                        <td colspan="3" class="text-muted text-center py-4">{{ 'reports.noData' | translate }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm h-100 report-card">
+            <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+              <h2 class="h5 mb-0">{{ 'reports.topCustomers' | translate }}</h2>
+              <p class="small text-muted mb-0">{{ 'reports.bySpend' | translate }}</p>
+            </div>
+            <div class="card-body px-4 pb-4">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>{{ 'dashboard.nameCol' | translate }}</th>
+                      <th>{{ 'dashboard.emailCol' | translate }}</th>
+                      <th class="text-end">{{ 'reports.spent' | translate }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (item of salesByUser; track item._id) {
+                      <tr>
+                        <td>{{ item.name }}</td>
+                        <td class="small text-muted">{{ item.email }}</td>
+                        <td class="text-end fw-semibold">{{ item.totalSpent | number: '1.0-2' }} EGP</td>
+                      </tr>
+                    }
+                    @if (salesByUser.length === 0) {
+                      <tr>
+                        <td colspan="3" class="text-muted text-center py-4">{{ 'reports.noData' | translate }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm report-card mt-4">
+        <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+          <h2 class="h5 mb-0">{{ 'reports.monthlySales' | translate }}</h2>
+          <p class="small text-muted mb-0">{{ 'reports.monthlyHint' | translate }}</p>
+        </div>
+        <div class="card-body px-4 pb-4">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>{{ 'reports.month' | translate }}</th>
+                  <th class="text-end">{{ 'reports.revenue' | translate }}</th>
+                  <th class="text-end">{{ 'reports.qty' | translate }}</th>
+                  <th class="text-end">{{ 'reports.ordersCol' | translate }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of monthlySales; track $index) {
+                  <tr>
+                    <td>
+                      <span class="badge text-bg-light border">{{ item._id.year }}-{{ item._id.month }}</span>
+                    </td>
+                    <td class="text-end">{{ item.totalRevenue | number: '1.0-2' }} EGP</td>
+                    <td class="text-end">{{ item.totalQuantity }}</td>
+                    <td class="text-end">{{ item.totalPurchases }}</td>
+                  </tr>
+                }
+                @if (monthlySales.length === 0) {
+                  <tr>
+                    <td colspan="4" class="text-muted text-center py-4">{{ 'reports.noData' | translate }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

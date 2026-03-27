@@ -1,0 +1,35 @@
+<div class="product-card">
+  <!-- IMAGE -->
+  <div class="product-image">
+    <img [src]="staticURL + '/' + myProduct.imgURL" [alt]="'product.alt' | translate" />
+    <span class="badge">{{ 'product.new' | translate }}</span>
+  </div>
+
+  <!-- INFO -->
+  <div class="product-info">
+    <h3>{{ myProduct.name }}</h3>
+
+    <div class="price">{{ myProduct.price }} EGP</div>
+    <p class="stock-line" [class.out]="!inStock()">
+      @if (inStock()) {
+        {{ 'product.stockLabel' | translate: { count: myProduct.stock } }}
+      } @else {
+        {{ 'product.outOfStock' | translate }}
+      }
+    </p>
+
+    <div class="product-actions">
+      <a [routerLink]="'/products/' + myProduct.slug" class="details-btn">{{ 'product.viewDetails' | translate }}</a>
+
+      <button
+        type="button"
+        class="btn-add-cart"
+        [disabled]="!inStock()"
+        [attr.aria-disabled]="!inStock()"
+        (click)="addToCart(myProduct)"
+      >
+        {{ 'product.addToCart' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

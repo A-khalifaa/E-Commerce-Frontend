@@ -1,0 +1,14 @@
+.faq-page h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.faq-accordion .accordion-button {
+  font-weight: 600;
+  background: #f8fafc;
+}
+
+.faq-accordion .accordion-button:not(.collapsed) {
+  background: #eff6ff;
+  color: #1d4ed8;
+}

@@ -1,0 +1,116 @@
+<div class="container mt-5">
+  <h2 class="mb-3">{{ 'dashboard.overviewTitle' | translate }}</h2>
+
+  <div *ngIf="statsError" class="alert alert-warning py-2 mb-3">{{ statsError }}</div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card p-3 stat-card">
+        <small class="text-muted">{{ 'dashboard.products' | translate }}</small>
+        <h4 class="mb-0">{{ products.length }}</h4>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 stat-card">
+        <small class="text-muted">{{ 'dashboard.users' | translate }}</small>
+        <h4 class="mb-0">{{ usersCount }}</h4>
+        <p class="small text-muted mb-0 mt-1">
+          {{ 'dashboard.roleAdmins' | translate }}: {{ adminCount }} · {{ 'dashboard.roleCustomers' | translate }}:
+          {{ customerCount }}
+        </p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 stat-card">
+        <small class="text-muted">{{ 'dashboard.orders' | translate }}</small>
+        <h4 class="mb-0">{{ ordersCount }}</h4>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 stat-card">
+        <small class="text-muted">{{ 'dashboard.revenue' | translate }}</small>
+        <h4 class="mb-0">{{ totalRevenue }} EGP</h4>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="mb-0">{{ 'dashboard.recentOrders' | translate }}</h5>
+        <a routerLink="/dashboard/orders" class="btn btn-sm btn-outline-primary">{{ 'dashboard.goOrders' | translate }}</a>
+      </div>
+      <div *ngIf="isStatsLoading" class="text-muted">{{ 'dashboard.loadingOverview' | translate }}</div>
+      <div class="table-responsive" *ngIf="!isStatsLoading">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr>
+              <th>{{ 'dashboard.orderId' | translate }}</th>
+              <th>{{ 'dashboard.status' | translate }}</th>
+              <th>{{ 'dashboard.total' | translate }}</th>
+              <th>{{ 'dashboard.date' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let order of recentOrders">
+              <td class="small">{{ order._id }}</td>
+              <td class="text-uppercase">{{ ('order.status.' + order.status) | translate }}</td>
+              <td>{{ order.total }} EGP</td>
+              <td>{{ order.createdAt | localDate: 'medium' }}</td>
+            </tr>
+            <tr *ngIf="recentOrders.length === 0">
+              <td colspan="4" class="text-muted">{{ 'dashboard.noOrdersYet' | translate }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h4 class="mb-0">{{ 'dashboard.productsMgmt' | translate }}</h4>
+    <input
+      class="form-control search-input"
+      [placeholder]="'dashboard.searchPlaceholder' | translate"
+      [value]="searchTerm"
+      (input)="onSearchChange($any($event.target).value)"
+    />
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let product of paginatedProducts">
+      <div class="card shadow-sm h-100">
+        <!-- Image -->
+        <img [src]="imageBase + product.imgURL" />
+
+        <div class="card-body d-flex flex-column">
+          <h5>{{ product.name }}</h5>
+          <p class="text-muted">{{ product.desc }}</p>
+
+          <p class="fw-bold">{{ product.price }} EGP</p>
+
+          <!-- Stock -->
+          <p *ngIf="product.stock <= 5" class="text-danger"> {{ 'dashboard.onlyLeft' | translate: { count: product.stock } }}</p>
+
+          <!-- Buttons -->
+          <div class="mt-auto">
+            <div class="d-flex gap-2">
+              <button (click)="editProduct(product._id)" class="btn btn-warning">{{ 'dashboard.edit' | translate }}</button>
+              <button (click)="deleteProduct(product._id)" class="btn btn-danger">{{ 'dashboard.delete' | translate }}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-center align-items-center gap-2 mt-2" *ngIf="filteredProducts.length > 0">
+    <button class="btn btn-outline-secondary btn-sm" (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">
+      {{ 'dashboard.prev' | translate }}
+    </button>
+    <span>{{ 'dashboard.page' | translate: { current: currentPage, total: totalPages } }}</span>
+    <button class="btn btn-outline-secondary btn-sm" (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">
+      {{ 'dashboard.next' | translate }}
+    </button>
+  </div>
+</div>

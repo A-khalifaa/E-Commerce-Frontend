@@ -1,0 +1,30 @@
+<div class="signup-container">
+  <div class="signup-card">
+    <h2>{{ 'auth.registerTitle' | translate }}</h2>
+    <p class="subtitle">{{ 'auth.registerSubtitle' | translate }}</p>
+
+    <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>{{ 'auth.fullName' | translate }}</label>
+        <input type="text" formControlName="name" [placeholder]="'auth.namePlaceholder' | translate" />
+      </div>
+
+      <div class="form-group">
+        <label>{{ 'auth.email' | translate }}</label>
+        <input type="email" formControlName="email" [placeholder]="'auth.emailPlaceholder' | translate" />
+      </div>
+
+      <div class="form-group">
+        <label>{{ 'auth.password' | translate }}</label>
+        <input type="password" formControlName="password" [placeholder]="'auth.passwordPlaceholder' | translate" />
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 mt-2">{{ 'auth.registerBtn' | translate }}</button>
+    </form>
+
+    <p class="login-link">
+      {{ 'auth.hasAccount' | translate }}
+      <a routerLink="/auth/login">{{ 'auth.login' | translate }}</a>
+    </p>
+  </div>
+</div>

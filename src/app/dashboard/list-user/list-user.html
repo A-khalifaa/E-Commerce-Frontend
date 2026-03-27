@@ -1,0 +1,21 @@
+<div class="container mt-5">
+  <h2 class="mb-4">{{ 'dashboard.usersTitle' | translate }}</h2>
+
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>{{ 'dashboard.nameCol' | translate }}</th>
+        <th>{{ 'dashboard.emailCol' | translate }}</th>
+        <th>{{ 'dashboard.roleCol' | translate }}</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td><span class="badge text-bg-secondary text-uppercase">{{ user.role }}</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

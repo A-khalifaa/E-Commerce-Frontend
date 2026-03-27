@@ -1,0 +1,38 @@
+<!-- loading -->
+<div *ngIf="!myProduct" class="loading">{{ 'product.loading' | translate }}</div>
+
+<!-- content -->
+<div *ngIf="myProduct" class="product-details">
+  <div class="details-container">
+    <!-- IMAGE -->
+    <div class="image">
+      <img [src]="staticLink + '/' + myProduct.imgURL" />
+    </div>
+
+    <!-- INFO -->
+    <div class="info">
+      <h1>{{ myProduct.name }}</h1>
+      <p class="desc">{{ myProduct.desc }}</p>
+      <h3 class="price">{{ myProduct.price }} EGP</h3>
+
+      <p class="stock-line mb-3" [class.text-danger]="!inStock()">
+        @if (inStock()) {
+          {{ 'product.stockLabel' | translate: { count: myProduct.stock } }}
+        } @else {
+          {{ 'product.outOfStock' | translate }}
+        }
+      </p>
+
+      <button class="btn btn-primary" [disabled]="!inStock()" (click)="addToCart()">
+        {{ 'product.addToCartDetail' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <!-- RELATED -->
+  <h2 class="related-title">{{ 'product.related' | translate }}</h2>
+
+  <div class="related-products">
+    <app-product *ngFor="let product of products" [myProduct]="product"> </app-product>
+  </div>
+</div>
